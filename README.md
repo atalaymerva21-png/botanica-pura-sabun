@@ -1,14 +1,16 @@
 # Botanica Pura — Doğal Sabun ve Kozmetik Kataloğu
 
-Soğuk proses doğal sabunlar ve bitkisel bakım ürünleri için hazırlanmış statik HTML katalog sayfası (`proje.html`).
+Soğuk proses doğal sabunlar ve bitkisel bakım ürünleri için hazırlanmış statik HTML/CSS katalog sayfası (`proje_2.html` ve `style.css`).
 
 ## Klasör Yapısı
 
-Görsellerin `proje.html` içindeki yollarla (`img/...`) eşleşebilmesi için dosyaları şu düzende yerleştirin:
+`proje_2.html` içindeki göreli yolların (`style.css` ve `img/...`) çalışması için dosyaların aynı dizinde bulunması gerekir:
 
 ```text
 merva2/
- ├── proje.html
+ ├── proje_2.html
+ ├── style.css
+ ├── README.md
  └── img/
       ├── zeytinyagi-sabunu.jpg
       ├── lavanta-kil-sabunu.jpg
