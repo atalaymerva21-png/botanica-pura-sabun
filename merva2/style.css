@@ -1,0 +1,581 @@
+/* CSS DEĞİŞKENLERİ VE TEMEL KURALLAR */
+:root {
+    --arka-plan: #faf0f2;
+    --kart-zemin: #ffffff;
+    --yumusak-zemin: #fdf6f8;
+    --ana-pembe: #9e5466;
+    --koyu-pembe: #7a3e4d;
+    --metin-baslik: #542834;
+    --acik-pembe: #f6e1e6;
+    --toz-pembe: #efd0d8;
+    --vurgu-gul: #d496a5;
+    --metin-ana: #332428;
+    --metin-ikincil: #6e585e;
+    --kenarlik: #ead5db;
+    --girdi-kenarlik: #dbc0c8;
+    --hata-rengi: #b3392b;
+    --golge-hafif: 0 8px 24px rgba(122, 62, 77, 0.08);
+    --yaricap-buyuk: 16px;
+    --yaricap-orta: 12px;
+    --yaricap-kucuk: 8px;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.65;
+    color: var(--metin-ana);
+    background-color: var(--arka-plan);
+}
+
+:focus-visible {
+    outline: 3px solid var(--ana-pembe);
+    outline-offset: 2px;
+}
+
+/* ÜST BÖLÜM (HEADER) VE GEZİNME MENÜSÜ (NAV) */
+header {
+    background: linear-gradient(135deg, #f3d7de 0%, #e6bec8 100%);
+    color: var(--metin-baslik);
+    padding: 2.2rem max(4%, calc((100% - 1180px) / 2)) 2.4rem;
+    border-bottom: 4px solid var(--vurgu-gul);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+}
+
+header > div > a {
+    display: inline-block;
+    color: var(--metin-baslik);
+    text-decoration: none;
+    font-size: clamp(2rem, 3.8vw, 2.65rem);
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+}
+
+header > div > a:hover {
+    color: var(--koyu-pembe);
+}
+
+header > div > p {
+    color: #6b3b47;
+    font-size: 1.02rem;
+    margin-top: 0.35rem;
+}
+
+header nav ul {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+}
+
+header nav a {
+    display: inline-block;
+    color: var(--metin-baslik);
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 600;
+    padding: 0.55rem 1.05rem;
+    border-radius: 999px;
+    background-color: rgba(255, 255, 255, 0.58);
+    border: 1px solid rgba(158, 84, 102, 0.28);
+    transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+header nav a:hover {
+    background-color: var(--ana-pembe);
+    border-color: var(--ana-pembe);
+    color: #ffffff;
+    transform: translateY(-1px);
+}
+
+/* ANA GÖVDE VE BÖLÜM KARTLARI */
+main {
+    width: min(1180px, 92%);
+    margin-inline: auto;
+    padding-block: 2.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 2.25rem;
+}
+
+main > section {
+    background-color: var(--kart-zemin);
+    border: 1px solid var(--kenarlik);
+    border-radius: var(--yaricap-buyuk);
+    padding: clamp(1.4rem, 3vw, 2.3rem);
+    box-shadow: var(--golge-hafif);
+    scroll-margin-top: 1.5rem;
+}
+
+main > section:target {
+    border-color: var(--ana-pembe);
+    box-shadow: 0 0 0 3px rgba(158, 84, 102, 0.18), var(--golge-hafif);
+}
+
+main > section > h2 {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    font-size: clamp(1.35rem, 2.3vw, 1.7rem);
+    color: var(--metin-baslik);
+    line-height: 1.25;
+    padding-bottom: 1.05rem;
+    margin-bottom: 1.5rem;
+    border-bottom: 1px solid var(--kenarlik);
+}
+
+main > section > h2::before {
+    flex-shrink: 0;
+    width: 2.4rem;
+    height: 2.4rem;
+    border-radius: 10px;
+    background-color: var(--acik-pembe);
+    color: var(--ana-pembe);
+    font-weight: 700;
+    font-size: 0.9rem;
+    display: grid;
+    place-items: center;
+}
+
+#katalog-baslik::before {
+    content: "01";
+}
+
+#tablo-baslik::before {
+    content: "02";
+}
+
+#form-baslik::before {
+    content: "03";
+}
+
+/* TANITIM (HERO) BÖLÜMÜ */
+section[aria-labelledby="hero-baslik"] {
+    background: linear-gradient(135deg, #f9e8ec 0%, var(--yumusak-zemin) 60%, #f5dce2 100%);
+    border-left: 5px solid var(--vurgu-gul);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+    padding: clamp(2rem, 4vw, 3rem);
+}
+
+#hero-baslik {
+    font-size: clamp(1.85rem, 3.6vw, 2.65rem);
+    color: var(--metin-baslik);
+    line-height: 1.18;
+    max-width: 22ch;
+}
+
+section[aria-labelledby="hero-baslik"] p {
+    font-size: 1.05rem;
+    color: var(--metin-ikincil);
+    max-width: 62ch;
+}
+
+section[aria-labelledby="hero-baslik"] a {
+    display: inline-block;
+    margin-top: 0.4rem;
+    background-color: var(--ana-pembe);
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 0.95rem;
+    font-weight: 600;
+    padding: 0.82rem 1.6rem;
+    border-radius: var(--yaricap-kucuk);
+    border: 1px solid var(--ana-pembe);
+    transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+section[aria-labelledby="hero-baslik"] a:hover {
+    background-color: var(--koyu-pembe);
+    border-color: var(--koyu-pembe);
+    transform: translateY(-1px);
+    box-shadow: 0 8px 18px rgba(122, 62, 77, 0.2);
+}
+
+/* 1. BÖLÜM: ÜRÜN KATALOĞU KARTLARI */
+#katalog {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.35rem;
+}
+
+#katalog > h2 {
+    grid-column: 1 / -1;
+    margin-bottom: 0.2rem;
+}
+
+#katalog article {
+    background-color: var(--yumusak-zemin);
+    border: 1px solid var(--kenarlik);
+    border-radius: 14px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+#katalog article:hover {
+    transform: translateY(-3px);
+    border-color: var(--vurgu-gul);
+    box-shadow: 0 10px 20px rgba(122, 62, 77, 0.1);
+}
+
+#katalog article img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 320 / 220;
+    object-fit: cover;
+    border-bottom: 1px solid var(--kenarlik);
+}
+
+#katalog article h3 {
+    font-size: 1.12rem;
+    color: var(--metin-baslik);
+    padding: 1.05rem 1.15rem 0.45rem;
+    line-height: 1.3;
+}
+
+#katalog article p {
+    font-size: 0.92rem;
+    color: var(--metin-ikincil);
+    padding: 0 1.15rem 0.95rem;
+}
+
+#katalog article ul {
+    list-style: none;
+    margin-top: auto;
+    padding: 0.8rem 1.15rem 1rem;
+    border-top: 1px dashed var(--kenarlik);
+    background-color: var(--kart-zemin);
+    font-size: 0.85rem;
+    color: var(--metin-ana);
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+}
+
+#katalog article li {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+#katalog article li::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background-color: var(--vurgu-gul);
+    flex-shrink: 0;
+}
+
+/* 2. BÖLÜM: DOĞAL YAĞLAR VE CİLT FAYDALARI TABLOSU */
+#yag-tablosu table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    text-align: left;
+    font-size: 0.92rem;
+    background-color: var(--kart-zemin);
+}
+
+#yag-tablosu caption {
+    caption-side: bottom;
+    text-align: left;
+    font-size: 0.84rem;
+    color: var(--metin-ikincil);
+    padding: 0.75rem 1rem;
+    margin-top: 0.65rem;
+    background-color: var(--yumusak-zemin);
+    border: 1px solid var(--kenarlik);
+    border-radius: var(--yaricap-kucuk);
+}
+
+#yag-tablosu thead th {
+    background-color: var(--ana-pembe);
+    color: #ffffff;
+    font-weight: 600;
+    padding: 0.9rem 1rem;
+    white-space: nowrap;
+    border-right: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+#yag-tablosu thead th:first-child {
+    border-top-left-radius: var(--yaricap-orta);
+}
+
+#yag-tablosu thead th:last-child {
+    border-top-right-radius: var(--yaricap-orta);
+    border-right: none;
+}
+
+#yag-tablosu tbody th,
+#yag-tablosu tbody td {
+    padding: 0.88rem 1rem;
+    border-bottom: 1px solid var(--kenarlik);
+    vertical-align: middle;
+}
+
+#yag-tablosu tbody th {
+    font-weight: 600;
+    color: var(--metin-baslik);
+    white-space: nowrap;
+    border-left: 1px solid var(--kenarlik);
+}
+
+#yag-tablosu tbody td:last-child {
+    border-right: 1px solid var(--kenarlik);
+    font-weight: 600;
+    color: var(--ana-pembe);
+    white-space: nowrap;
+}
+
+#yag-tablosu tbody tr:nth-child(even) {
+    background-color: var(--yumusak-zemin);
+}
+
+#yag-tablosu tbody tr:hover {
+    background-color: #f9ebef;
+}
+
+#yag-tablosu tbody tr:last-child th {
+    border-bottom-left-radius: var(--yaricap-orta);
+}
+
+#yag-tablosu tbody tr:last-child td:last-child {
+    border-bottom-right-radius: var(--yaricap-orta);
+}
+
+/* 3. BÖLÜM: NUMUNE TALEP FORMU */
+#numune-formu > p {
+    color: var(--metin-ikincil);
+    font-size: 0.96rem;
+    margin-top: -0.75rem;
+    margin-bottom: 1.4rem;
+}
+
+#numune-formu form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.45rem;
+}
+
+#numune-formu fieldset {
+    background-color: var(--yumusak-zemin);
+    border: 1px solid var(--kenarlik);
+    border-radius: var(--yaricap-orta);
+    padding: 1.35rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.05rem;
+    min-width: 0;
+}
+
+#numune-formu fieldset:first-of-type {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.1rem;
+}
+
+#numune-formu fieldset:first-of-type > div:has(textarea) {
+    grid-column: 1 / -1;
+}
+
+#numune-formu legend {
+    font-weight: 700;
+    color: var(--metin-baslik);
+    font-size: 1rem;
+    padding: 0.15rem 0.6rem;
+    background-color: var(--kart-zemin);
+    border: 1px solid var(--kenarlik);
+    border-radius: var(--yaricap-kucuk);
+}
+
+#numune-formu fieldset > div:not(:has(input[type="checkbox"])) {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+}
+
+#numune-formu fieldset > div:not(:has(input[type="checkbox"])) label,
+#numune-formu fieldset > p {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--metin-ana);
+}
+
+#numune-formu fieldset > p {
+    margin-top: 0.25rem;
+    margin-bottom: -0.35rem;
+}
+
+#numune-formu input[type="text"],
+#numune-formu input[type="email"],
+#numune-formu input[type="tel"],
+#numune-formu select,
+#numune-formu textarea {
+    width: 100%;
+    padding: 0.72rem 0.88rem;
+    font-size: 0.94rem;
+    font-family: inherit;
+    color: var(--metin-ana);
+    background-color: var(--kart-zemin);
+    border: 1px solid var(--girdi-kenarlik);
+    border-radius: var(--yaricap-kucuk);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+#numune-formu textarea {
+    resize: vertical;
+    min-height: 88px;
+}
+
+#numune-formu input:focus,
+#numune-formu select:focus,
+#numune-formu textarea:focus {
+    outline: none;
+    border-color: var(--ana-pembe);
+    box-shadow: 0 0 0 3px rgba(158, 84, 102, 0.16);
+}
+
+#numune-formu input:user-invalid,
+#numune-formu select:user-invalid,
+#numune-formu textarea:user-invalid {
+    border-color: var(--hata-rengi);
+}
+
+#numune-formu input[type="checkbox"] {
+    accent-color: var(--ana-pembe);
+    width: 1.05rem;
+    height: 1.05rem;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+#numune-formu fieldset > div:has(input[type="checkbox"]) {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.7rem 0.9rem;
+    background-color: var(--kart-zemin);
+    border: 1px solid var(--kenarlik);
+    border-radius: var(--yaricap-kucuk);
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+#numune-formu fieldset > div:has(input[type="checkbox"]) label {
+    cursor: pointer;
+    flex: 1;
+}
+
+#numune-formu fieldset > div:has(input[type="checkbox"]:checked) {
+    border-color: var(--ana-pembe);
+    background-color: var(--acik-pembe);
+}
+
+#numune-formu form > div:has(#kvkk-onay) {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.6rem;
+    font-size: 0.89rem;
+    color: var(--metin-ikincil);
+}
+
+#numune-formu form > div:has(#kvkk-onay) input {
+    margin-top: 0.22rem;
+}
+
+#numune-formu form > div:has(#kvkk-onay) label {
+    cursor: pointer;
+}
+
+#numune-formu button[type="submit"] {
+    align-self: flex-start;
+    font-family: inherit;
+    font-size: 0.96rem;
+    font-weight: 600;
+    padding: 0.85rem 1.75rem;
+    border-radius: var(--yaricap-kucuk);
+    background-color: var(--ana-pembe);
+    color: #ffffff;
+    border: 1px solid var(--ana-pembe);
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+#numune-formu button[type="submit"]:hover {
+    background-color: var(--koyu-pembe);
+    border-color: var(--koyu-pembe);
+    transform: translateY(-1px);
+    box-shadow: 0 8px 18px rgba(122, 62, 77, 0.2);
+}
+
+/* ALT BÖLÜM (FOOTER) */
+footer {
+    background-color: var(--toz-pembe);
+    color: var(--metin-baslik);
+    border-top: 1px solid #dfb9c4;
+    padding: 1.65rem max(4%, calc((100% - 1180px) / 2));
+    font-size: 0.9rem;
+    text-align: center;
+    margin-top: 0.5rem;
+}
+
+/* DUYARLILIK (RESPONSIVE) */
+@media (max-width: 820px) {
+    header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    #numune-formu fieldset:first-of-type {
+        grid-template-columns: 1fr;
+    }
+
+    #yag-tablosu table {
+        display: block;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    #yag-tablosu thead th,
+    #yag-tablosu tbody th,
+    #yag-tablosu tbody td {
+        padding: 0.72rem 0.8rem;
+    }
+
+    #yag-tablosu caption {
+        display: block;
+        width: 100%;
+    }
+}
+
+@media (max-width: 520px) {
+    #numune-formu button[type="submit"],
+    section[aria-labelledby="hero-baslik"] a {
+        width: 100%;
+        text-align: center;
+    }
+}
